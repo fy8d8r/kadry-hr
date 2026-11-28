@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Кадры HR</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Сотрудники</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>ФИО</th><th>Дата рождения</th><th>Паспорт</th><th>Телефон</th>
+        <th>Адрес</th><th>Отдел</th><th>Должность</th><th>Зарплата</th><th>Принят</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% employees.forEach(e => { %>
+        <tr>
+          <td><%= e.full_name %></td>
+          <td><%= e.birth_date %></td>
+          <td><%= e.passport %></td>
+          <td><%= e.phone %></td>
+          <td><%= e.address %></td>
+          <td><%= e.department %></td>
+          <td><%= e.position %></td>
+          <td><%= e.salary.toLocaleString('ru-RU') %> ₽</td>
+          <td><%= e.hire_date %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</body>
+</html>
