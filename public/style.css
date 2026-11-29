@@ -6,3 +6,13 @@ th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; font-si
 th { background: #1f2937; color: #fff; }
 tbody tr:hover { background: #f9fafb; }
 .empty { text-align: center; color: #888; padding: 24px; }
+.btn { display: inline-block; padding: 8px 14px; background: #2563eb; color: #fff;
+       border: none; border-radius: 6px; text-decoration: none; cursor: pointer; font-size: 14px; }
+.btn:hover { background: #1d4ed8; }
+.btn-light { background: #e5e7eb; color: #222; }
+.btn-light:hover { background: #d1d5db; }
+.btn-small { padding: 4px 8px; font-size: 12px; }
+.btn-danger { background: #dc2626; }
+.btn-danger:hover { background: #b91c1c; }
+.filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.filters input, .filters select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
