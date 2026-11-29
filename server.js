@@ -11,7 +11,7 @@ const refs = () => ({
 });
 
 app.get('/', (req, res) => {
-  const { department = '', position = '' } = req.query;
+  const { department = '', position = '', q = '' } = req.query;
   let sql = `
     SELECT e.*, d.name AS department, p.name AS position
     FROM employees e
@@ -23,8 +23,12 @@ app.get('/', (req, res) => {
   if (position)   { sql += ' AND e.position_id = ?';   params.push(position); }
   sql += ' ORDER BY e.full_name';
 
-  const employees = db.prepare(sql).all(...params);
-  res.render('index', { employees, ...refs(), filters: { department, position } });
+  let employees = db.prepare(sql).all(...params);
+  // поиск делаем в JS: LIKE в SQLite не учитывает регистр кириллицы
+  const needle = q.trim().toLowerCase();
+  if (needle) employees = employees.filter(e => e.full_name.toLowerCase().includes(needle));
+
+  res.render('index', { employees, ...refs(), filters: { department, position, q } });
 });
 
 app.listen(3000, () => console.log('http://localhost:3000'));
