@@ -16,3 +16,11 @@ tbody tr:hover { background: #f9fafb; }
 .btn-danger:hover { background: #b91c1c; }
 .filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 .filters input, .filters select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.top h1 { margin: 0; }
+.card { max-width: 520px; background: #fff; padding: 20px; border-radius: 8px;
+        display: flex; flex-direction: column; gap: 12px; }
+.card label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.card input, .card select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+.form-actions { display: flex; gap: 8px; }
+.errors { max-width: 520px; background: #fee2e2; color: #991b1b; padding: 12px 12px 12px 32px; border-radius: 8px; }

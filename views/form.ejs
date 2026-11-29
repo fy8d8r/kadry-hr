@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1><%= title %></h1>
+
+  <% if (errors.length) { %>
+    <ul class="errors">
+      <% errors.forEach(er => { %><li><%= er %></li><% }) %>
+    </ul>
+  <% } %>
+
+  <form class="card" method="post" action="<%= action %>">
+    <label>ФИО
+      <input type="text" name="full_name" required value="<%= emp.full_name || '' %>">
+    </label>
+    <label>Дата рождения
+      <input type="date" name="birth_date" required value="<%= emp.birth_date || '' %>">
+    </label>
+    <label>Серия и номер паспорта
+      <input type="text" name="passport" placeholder="1234 567890" required value="<%= emp.passport || '' %>">
+    </label>
+    <label>Телефон
+      <input type="text" name="phone" placeholder="+7 (999) 123-45-67" required value="<%= emp.phone || '' %>">
+    </label>
+    <label>Адрес проживания
+      <input type="text" name="address" required value="<%= emp.address || '' %>">
+    </label>
+    <label>Отдел
+      <select name="department_id" required>
+        <option value="">— выберите —</option>
+        <% departments.forEach(d => { %>
+          <option value="<%= d.id %>" <%= String(d.id) === String(emp.department_id) ? 'selected' : '' %>><%= d.name %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Должность
+      <select name="position_id" required>
+        <option value="">— выберите —</option>
+        <% positions.forEach(p => { %>
+          <option value="<%= p.id %>" <%= String(p.id) === String(emp.position_id) ? 'selected' : '' %>><%= p.name %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Зарплата, ₽
+      <input type="number" name="salary" min="1" step="0.01" required value="<%= emp.salary || '' %>">
+    </label>
+    <label>Дата приёма на работу
+      <input type="date" name="hire_date" required value="<%= emp.hire_date || '' %>">
+    </label>
+
+    <div class="form-actions">
+      <button class="btn" type="submit">Сохранить</button>
+      <a class="btn btn-light" href="/">Отмена</a>
+    </div>
+  </form>
+</body>
+</html>
