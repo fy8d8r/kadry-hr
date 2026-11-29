@@ -4,6 +4,7 @@ const db = require('./db');
 
 const app = express();
 app.set('view engine', 'ejs');
+app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
 const refs = () => ({
   departments: db.prepare('SELECT * FROM departments ORDER BY name').all(),
@@ -29,6 +30,42 @@ app.get('/', (req, res) => {
   if (needle) employees = employees.filter(e => e.full_name.toLowerCase().includes(needle));
 
   res.render('index', { employees, ...refs(), filters: { department, position, q } });
+});
+function validate(b) {
+  const errors = [];
+  if (!b.full_name || b.full_name.trim().split(/\s+/).length < 2) errors.push('Введите ФИО полностью');
+  if (!b.birth_date) errors.push('Укажите дату рождения');
+  if (!/^\d{4} \d{6}$/.test(b.passport || '')) errors.push('Паспорт: формат 1234 567890');
+  if (!/^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/.test(b.phone || '')) errors.push('Телефон: формат +7 (999) 123-45-67');
+  if (!b.address || !b.address.trim()) errors.push('Укажите адрес');
+  if (!b.department_id) errors.push('Выберите отдел');
+  if (!b.position_id) errors.push('Выберите должность');
+  if (!(Number(b.salary) > 0)) errors.push('Зарплата должна быть больше 0');
+  if (!b.hire_date) errors.push('Укажите дату приёма на работу');
+  return errors;
+}
+
+app.get('/employees/new', (req, res) => {
+  res.render('form', { title: 'Новый сотрудник', action: '/employees', emp: {}, errors: [], ...refs() });
+});
+
+app.post('/employees', (req, res) => {
+  const b = req.body;
+  const errors = validate(b);
+  if (!errors.length) {
+    try {
+      db.prepare(`INSERT INTO employees
+        (full_name, birth_date, passport, phone, address, department_id, position_id, salary, hire_date)
+        VALUES (?,?,?,?,?,?,?,?,?)`)
+        .run(b.full_name.trim(), b.birth_date, b.passport, b.phone, b.address.trim(),
+             b.department_id, b.position_id, Number(b.salary), b.hire_date);
+      return res.redirect('/');
+    } catch (e) {
+      errors.push(String(e.message).includes('UNIQUE')
+        ? 'Сотрудник с таким паспортом уже существует' : 'Ошибка сохранения');
+    }
+  }
+  res.status(400).render('form', { title: 'Новый сотрудник', action: '/employees', emp: b, errors, ...refs() });
 });
 
 app.listen(3000, () => console.log('http://localhost:3000'));
