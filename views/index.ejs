@@ -7,6 +7,22 @@
 </head>
 <body>
   <h1>Сотрудники</h1>
+  <form class="filters" method="get" action="/">
+    <select name="department">
+      <option value="">Все отделы</option>
+      <% departments.forEach(d => { %>
+        <option value="<%= d.id %>" <%= String(d.id) === filters.department ? 'selected' : '' %>><%= d.name %></option>
+      <% }) %>
+    </select>
+    <select name="position">
+      <option value="">Все должности</option>
+      <% positions.forEach(p => { %>
+        <option value="<%= p.id %>" <%= String(p.id) === filters.position ? 'selected' : '' %>><%= p.name %></option>
+      <% }) %>
+    </select>
+    <button class="btn" type="submit">Применить</button>
+    <a class="btn btn-light" href="/">Сбросить</a>
+  </form>
   <table>
     <thead>
       <tr>
@@ -15,6 +31,9 @@
       </tr>
     </thead>
     <tbody>
+      <% if (!employees.length) { %>
+        <tr><td colspan="9" class="empty">Ничего не найдено</td></tr>
+      <% } %>
       <% employees.forEach(e => { %>
         <tr>
           <td><%= e.full_name %></td>
