@@ -22,10 +22,10 @@
       <input type="date" name="birth_date" required value="<%= emp.birth_date || '' %>">
     </label>
     <label>Серия и номер паспорта
-      <input type="text" name="passport" placeholder="1234 567890" required value="<%= emp.passport || '' %>">
+      <input type="text" name="passport" data-mask="passport" placeholder="1234 567890" required value="<%= emp.passport || '' %>">
     </label>
     <label>Телефон
-      <input type="text" name="phone" placeholder="+7 (999) 123-45-67" required value="<%= emp.phone || '' %>">
+      <input type="text" name="phone" data-mask="phone" placeholder="+7 (999) 123-45-67" required value="<%= emp.phone || '' %>">
     </label>
     <label>Адрес проживания
       <input type="text" name="address" required value="<%= emp.address || '' %>">
@@ -58,5 +58,6 @@
       <a class="btn btn-light" href="/">Отмена</a>
     </div>
   </form>
+ <script src="/mask.js"></script>
 </body>
 </html>
