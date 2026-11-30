@@ -22,7 +22,7 @@ app.get('/', (req, res) => {
   const params = [];
   if (department) { sql += ' AND e.department_id = ?'; params.push(department); }
   if (position)   { sql += ' AND e.position_id = ?';   params.push(position); }
-  sql += ' ORDER BY e.full_name';
+    sql += ' ORDER BY e.is_fired, e.full_name';
 
   let employees = db.prepare(sql).all(...params);
   // поиск делаем в JS: LIKE в SQLite не учитывает регистр кириллицы
@@ -72,12 +72,14 @@ const getEmp = id => db.prepare('SELECT * FROM employees WHERE id = ?').get(id);
 app.get('/employees/:id/edit', (req, res) => {
   const emp = getEmp(req.params.id);
   if (!emp) return res.status(404).send('Сотрудник не найден');
+  if (emp.is_fired) return res.status(403).send('Редактирование уволенного сотрудника запрещено');
   res.render('form', { title: 'Редактирование', action: `/employees/${emp.id}`, emp, errors: [], ...refs() });
 });
 
 app.post('/employees/:id', (req, res) => {
   const emp = getEmp(req.params.id);
   if (!emp) return res.status(404).send('Сотрудник не найден');
+  if (emp.is_fired) return res.status(403).send('Редактирование уволенного сотрудника запрещено');
 
   const b = req.body;
   const errors = validate(b);
@@ -95,5 +97,10 @@ app.post('/employees/:id', (req, res) => {
   }
   res.status(400).render('form', { title: 'Редактирование', action: `/employees/${emp.id}`,
     emp: { ...b, id: emp.id }, errors, ...refs() });
+});
+app.post('/employees/:id/fire', (req, res) => {
+  db.prepare(`UPDATE employees SET is_fired = 1, fired_date = date('now')
+              WHERE id = ? AND is_fired = 0`).run(req.params.id);
+  res.redirect('/');
 });
 app.listen(3000, () => console.log('http://localhost:3000'));
