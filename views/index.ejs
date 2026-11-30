@@ -32,15 +32,16 @@
       <tr>
         <th>ФИО</th><th>Дата рождения</th><th>Паспорт</th><th>Телефон</th>
         <th>Адрес</th><th>Отдел</th><th>Должность</th><th>Зарплата</th><th>Принят</th>
+        <th>Статус</th>
         <th></th>
       </tr>
     </thead>
     <tbody>
       <% if (!employees.length) { %>
-        <tr><td colspan="10" class="empty">Ничего не найдено</td></tr>
+        <tr><td colspan="11" class="empty">Ничего не найдено</td></tr>
       <% } %>
       <% employees.forEach(e => { %>
-        <tr>
+        <tr class="<%= e.is_fired ? 'fired' : '' %>">
           <td><%= e.full_name %></td>
           <td><%= e.birth_date %></td>
           <td><%= e.passport %></td>
@@ -50,7 +51,22 @@
           <td><%= e.position %></td>
           <td><%= e.salary.toLocaleString('ru-RU') %> ₽</td>
           <td><%= e.hire_date %></td>
-          <td><a class="btn btn-small" href="/employees/<%= e.id %>/edit">Изменить</a></td>
+                  <td>
+          <% if (e.is_fired) { %>
+            <span class="badge">Уволен <%= e.fired_date %></span>
+          <% } else { %>
+            <span class="badge badge-ok">Работает</span>
+          <% } %>
+        </td>
+        <td class="actions">
+          <% if (!e.is_fired) { %>
+            <a class="btn btn-small" href="/employees/<%= e.id %>/edit">Изменить</a>
+            <form method="post" action="/employees/<%= e.id %>/fire"
+                  onsubmit="return confirm('Уволить сотрудника?')">
+              <button class="btn btn-small btn-danger" type="submit">Уволить</button>
+            </form>
+          <% } %>
+        </td>
         </tr>
       <% }) %>
     </tbody>
