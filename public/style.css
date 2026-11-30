@@ -24,3 +24,8 @@ tbody tr:hover { background: #f9fafb; }
 .card input, .card select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
 .form-actions { display: flex; gap: 8px; }
 .errors { max-width: 520px; background: #fee2e2; color: #991b1b; padding: 12px 12px 12px 32px; border-radius: 8px; }
+tr.fired td { color: #999; background: #fafafa; }
+.badge { padding: 3px 8px; border-radius: 10px; background: #fee2e2; color: #991b1b; font-size: 12px; white-space: nowrap; }
+.badge-ok { background: #dcfce7; color: #166534; }
+.actions { white-space: nowrap; }
+.actions form { display: inline; }
