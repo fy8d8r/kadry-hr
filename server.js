@@ -67,5 +67,33 @@ app.post('/employees', (req, res) => {
   }
   res.status(400).render('form', { title: 'Новый сотрудник', action: '/employees', emp: b, errors, ...refs() });
 });
+const getEmp = id => db.prepare('SELECT * FROM employees WHERE id = ?').get(id);
 
+app.get('/employees/:id/edit', (req, res) => {
+  const emp = getEmp(req.params.id);
+  if (!emp) return res.status(404).send('Сотрудник не найден');
+  res.render('form', { title: 'Редактирование', action: `/employees/${emp.id}`, emp, errors: [], ...refs() });
+});
+
+app.post('/employees/:id', (req, res) => {
+  const emp = getEmp(req.params.id);
+  if (!emp) return res.status(404).send('Сотрудник не найден');
+
+  const b = req.body;
+  const errors = validate(b);
+  if (!errors.length) {
+    try {
+      db.prepare(`UPDATE employees SET full_name=?, birth_date=?, passport=?, phone=?, address=?,
+        department_id=?, position_id=?, salary=?, hire_date=? WHERE id=?`)
+        .run(b.full_name.trim(), b.birth_date, b.passport, b.phone, b.address.trim(),
+             b.department_id, b.position_id, Number(b.salary), b.hire_date, emp.id);
+      return res.redirect('/');
+    } catch (e) {
+      errors.push(String(e.message).includes('UNIQUE')
+        ? 'Сотрудник с таким паспортом уже существует' : 'Ошибка сохранения');
+    }
+  }
+  res.status(400).render('form', { title: 'Редактирование', action: `/employees/${emp.id}`,
+    emp: { ...b, id: emp.id }, errors, ...refs() });
+});
 app.listen(3000, () => console.log('http://localhost:3000'));
