@@ -1,6 +1,6 @@
-const Database = require('better-sqlite3');
-const db = new Database('hr.db');
-db.pragma('foreign_keys = ON');
+const { DatabaseSync } = require('node:sqlite');
+const db = new DatabaseSync('hr.db');
+db.exec('PRAGMA foreign_keys = ON');
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS departments (
